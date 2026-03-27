@@ -1,0 +1,58 @@
+/* Configuração básica da tela */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #050505; /* Fundo bem escuro para destacar o roxo */
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Nuvem com desfoque moderado */
+.cloud {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 250px;
+    height: 80px;
+    background: rgba(240, 240, 240, 0.9);
+    border-radius: 50px;
+    filter: blur(6px); /* Desfoque sutil, mantendo a forma */
+    z-index: 10;
+}
+
+.cloud::after, .cloud::before {
+    content: '';
+    position: absolute;
+    background: rgba(240, 240, 240, 0.9);
+    border-radius: 50%;
+}
+
+.cloud::after { width: 120px; height: 120px; top: -60px; left: 40px; }
+.cloud::before { width: 100px; height: 100px; top: -40px; left: 110px; }
+
+/* Letras Fluorescentes */
+.letter {
+    position: absolute;
+    color: #df00ff; /* Roxo vibrante */
+    font-weight: 900;
+    font-size: 22px;
+    text-shadow: 
+        0 0 5px #bc13fe, 
+        0 0 10px #bc13fe, 
+        0 0 20px #bc13fe; /* Efeito Neon */
+    pointer-events: none;
+    z-index: 5;
+    transition: opacity 0.5s;
+}
+
+/* Chão onde as letras param */
+.floor {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 15px;
+    background: #111;
+    border-top: 3px solid #bc13fe;
+    box-shadow: 0 -10px 25px rgba(188, 19, 254, 0.4);
+}
